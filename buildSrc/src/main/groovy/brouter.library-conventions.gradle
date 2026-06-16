@@ -1,23 +1,10 @@
 plugins {
     id 'java-library'
-    id 'maven-publish'
     id 'brouter.java-conventions'
 }
 
-publishing {
-    repositories {
-        maven {
-            name = 'GitHubPackages'
-            url = uri("https://maven.pkg.github.com/$System.env.REPO")
-            credentials {
-                username = project.findProperty('gpr.user') ?: System.getenv('USERNAME')
-                password = project.findProperty('gpr.key') ?: System.getenv('TOKEN')
-            }
-        }
-    }
-    publications {
-        gpr(MavenPublication) {
-            from components.java
-        }
-    }
-}
+// NOTE: The upstream `publishing { ... }` block that published this library to
+// a GitHub Packages Maven repository was removed. It is not needed to build the
+// VeloSpot app from this pinned submodule, and its unresolved `System.env.REPO`
+// repository URL tripped F-Droid's repository scanner. The `maven-publish`
+// plugin was dropped along with it as it is now unused.
