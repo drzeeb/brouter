@@ -32,7 +32,6 @@ application {
 
 distZip {
     dependsOn fatJar
-    if (file('../local.properties').exists()) dependsOn (':brouter-routing-app:assemble')
     archiveFileName = 'brouter-' + project.version + '.zip'
 }
 
@@ -56,9 +55,6 @@ distributions {
                 include 'readmes/*'
                 include 'readmes/osmand/*'
                 include 'profiles2/*'
-            }
-            from ('../brouter-routing-app/build/outputs/apk/release') {
-                include '*.apk'
             }
              from ('../brouter-server/build/libs') {
                 include 'brouter-*-all.jar'

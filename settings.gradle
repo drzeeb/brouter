@@ -1,7 +1,6 @@
 rootProject.name='brouter'
-if (file('local.properties').exists()) {
-    include ':brouter-routing-app'
-} else {
-    println "Note: To include Android app add 'local.properties' with 'sdk.dir=...' "
-}
+// The Android `:brouter-routing-app` module was removed from this VeloSpot fork:
+// it bundled binary blobs (segments4.zip / modes.zip) that tripped F-Droid's
+// repository scanner and is never used by VeloSpot, which compiles only the
+// on-device routing modules from source.
 include ':brouter-mapaccess', ':brouter-core', ':brouter-util', ':brouter-expressions', ':brouter-codec', ':brouter-map-creator', ':brouter-server'
